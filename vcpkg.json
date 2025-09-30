@@ -1,0 +1,8 @@
+{
+  "dependencies": [
+    "concurrentqueue",
+    "gtest",
+    "spdlog",
+    "http-parser"
+  ]
+}
