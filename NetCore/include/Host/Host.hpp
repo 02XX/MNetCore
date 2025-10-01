@@ -4,13 +4,11 @@
 #include "Host/IHostLifetime.hpp"
 #include "Host/IHostedLifecycleService.hpp"
 #include "Host/IHostedService.hpp"
-#include "Services/ILogger.hpp"
+#include "Service/ILogger.hpp"
 #include <memory>
 #include <vector>
-
-
-using namespace MNetCore::Services;
-namespace MNetCore::Host
+using namespace MNetCore::Abstract;
+namespace MNetCore
 {
 class Host : public virtual IHost
 {
@@ -46,4 +44,4 @@ class Host : public virtual IHost
         return mServiceProvider;
     }
 };
-} // namespace MNetCore::Host
+} // namespace MNetCore

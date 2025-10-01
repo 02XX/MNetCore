@@ -1,5 +1,5 @@
 #pragma once
-namespace MNetCore::Host
+namespace MNetCore::Abstract
 {
 class IHostLifetime
 {
@@ -8,4 +8,4 @@ class IHostLifetime
     virtual void WaitForStart() = 0;
     virtual void Stop() = 0;
 };
-} // namespace MNetCore::Host
+} // namespace MNetCore::Abstract

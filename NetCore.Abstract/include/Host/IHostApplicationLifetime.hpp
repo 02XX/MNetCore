@@ -1,6 +1,6 @@
 #pragma once
 #include <functional>
-namespace MNetCore::Host
+namespace MNetCore::Abstract
 {
 class IHostApplicationLifetime
 {
@@ -11,4 +11,4 @@ class IHostApplicationLifetime
     virtual void RegisterApplicationStoppedCallback(std::function<void()> callback) = 0;
     virtual void StopApplication() = 0;
 };
-} // namespace MNetCore::Host
+} // namespace MNetCore::Abstract

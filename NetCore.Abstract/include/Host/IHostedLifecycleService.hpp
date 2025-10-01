@@ -1,6 +1,6 @@
 #pragma once
-#include "Host/IHostedService.hpp"
-namespace MNetCore::Host
+#include "IHostedService.hpp"
+namespace MNetCore::Abstract
 {
 class IHostedLifecycleService : public virtual IHostedService
 {
@@ -11,4 +11,4 @@ class IHostedLifecycleService : public virtual IHostedService
     virtual void Stopping() = 0;
     virtual void Stopped() = 0;
 };
-} // namespace MNetCore::Host
+} // namespace MNetCore::Abstract
