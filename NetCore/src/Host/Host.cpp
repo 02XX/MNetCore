@@ -1,5 +1,6 @@
 #include "Host/Host.hpp"
 #include "Host/HostApplicationBuilder.hpp"
+#include "Service/BackgroundService.hpp"
 #include <algorithm>
 #include <future>
 #include <memory>
@@ -31,7 +32,14 @@ void Host::Start()
     futures.clear();
     for (auto &&hostedService : mHostServices)
     {
-        futures.push_back(std::async(std::launch::async, [hostedService]() { hostedService->Start(); }));
+        if (std::dynamic_pointer_cast<BackgroundService>(hostedService))
+        {
+            hostedService->Start();
+        }
+        else
+        {
+            futures.push_back(std::async(std::launch::async, [hostedService]() { hostedService->Start(); }));
+        }
     }
     for (auto &&fut : futures)
     {
@@ -74,7 +82,14 @@ void Host::Stop()
     futures.clear();
     for (auto &&hostedService : reversedServices)
     {
-        futures.push_back(std::async(std::launch::async, [hostedService]() { hostedService->Stop(); }));
+        if (std::dynamic_pointer_cast<BackgroundService>(hostedService))
+        {
+            hostedService->Stop();
+        }
+        else
+        {
+            futures.push_back(std::async(std::launch::async, [hostedService]() { hostedService->Stop(); }));
+        }
     }
     for (auto &&fut : futures)
     {
