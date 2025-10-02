@@ -1,10 +1,10 @@
 #pragma once
-#include <boost/di.hpp>
-#include <boost/di/extension/injector.hpp>
-#include <boost/di/extension/scopes/scoped.hpp>
+#include <Hypodermic/Hypodermic.h>
 #include <concepts>
+#include <functional>
 #include <memory>
-using namespace boost;
+#include <vector>
+
 namespace MNetCore::Abstract
 {
 enum class ServiceLifetime
@@ -17,8 +17,9 @@ class IServiceCollection
 {
     friend class IServiceProvider;
 
-  protected:
-    std::unique_ptr<di::extension::runtime_injector> injector = std::make_unique<di::extension::runtime_injector>();
+  public:
+    Hypodermic::ContainerBuilder mContainerBuilder;
+    std::vector<std::function<void(Hypodermic::Container &, Hypodermic::ContainerBuilder &)>> mSingletonFactories;
 
   public:
     virtual ~IServiceCollection() = default;
@@ -27,13 +28,17 @@ class IServiceCollection
         switch (lifetime)
         {
         case ServiceLifetime::Singleton:
-            injector->install(di::bind<TInterface>.template to<TImplement>().in(di::singleton));
+            mContainerBuilder.registerType<TImplement>().template as<TInterface>().singleInstance();
+            mSingletonFactories.push_back([](Hypodermic::Container &root, Hypodermic::ContainerBuilder &childBuilder) {
+                auto instance = root.resolve<TInterface>();
+                childBuilder.registerInstance(instance);
+            });
             break;
         case ServiceLifetime::Scoped:
-            injector->install(di::bind<TInterface>.template to<TImplement>().in(di::singleton));
+            mContainerBuilder.registerType<TImplement>().template as<TInterface>().singleInstance();
             break;
         case ServiceLifetime::Transient:
-            injector->install(di::bind<TInterface>.template to<TImplement>().in(di::unique));
+            mContainerBuilder.registerType<TImplement>().template as<TInterface>();
             break;
         default:
             break;

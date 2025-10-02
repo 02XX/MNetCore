@@ -1,14 +1,9 @@
 {
   "dependencies": [
-    {
-      "name": "bext-di",
-      "features": [
-        "extensions"
-      ]
-    },
     "concurrentqueue",
     "gtest",
     "http-parser",
-    "spdlog"
+    "spdlog",
+    "hypodermic"
   ]
 }

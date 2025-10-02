@@ -5,6 +5,8 @@ namespace MNetCore
 {
 class ServiceCollection final : public Abstract::IServiceCollection
 {
+    friend class ServiceProvider;
+
   public:
     ~ServiceCollection() override = default;
 };
