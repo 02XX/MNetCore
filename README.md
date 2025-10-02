@@ -4,7 +4,28 @@ HTTP服务框架
 
 ## 核心功能
 
+- 类似ASP.NET Core的依赖注入框架
+- 支持HostedService和BackgroundService服务
+- 自定义中间件
+- 静态和动态路由
+- RESTful风格的最小API
+- 支持高并发（基于Muduo库）
+
 ## 快速开始
+
+```CPP
+    auto builder = WebApplication::CreateBuilder();
+    auto app = builder->Build();
+    auto endpointSource = app->GetServiceProvider()->GetService<EndpointSource>();
+    endpointSource->AddEndpoint(std::make_shared<Endpoint>("/hellow", Method::GET, [](HTTPContext &context) {
+        context.Response.SetHeader("Content-Type", "text/plain");
+        context.Response.SetBody("Hello!");
+        context.Response.SetStatus(HTTPSResponseStatus::OK);
+    }));
+    app->Use<EndpointRoutingMiddleware>();
+    app->Use<EndpointMiddleware>();
+    app->Run();
+```
 
 ### 要求
 
