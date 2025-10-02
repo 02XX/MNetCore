@@ -8,10 +8,15 @@ void MiddlewarePipeline::Use(std::shared_ptr<IMiddleware> middleware)
 }
 void MiddlewarePipeline::Execute(HTTPContext &context)
 {
-    if (mCurrentIndex < mMiddlewares.size())
+    size_t index = 0;
+    ExecuteInternal(context, index);
+}
+void MiddlewarePipeline::ExecuteInternal(HTTPContext &context, size_t &index)
+{
+    if (index < mMiddlewares.size())
     {
-        auto currentMiddleware = mMiddlewares[mCurrentIndex++];
-        currentMiddleware->Invoke(context, [this, &context]() { this->Execute(context); });
+        auto currentMiddleware = mMiddlewares[index++];
+        currentMiddleware->Invoke(context, [this, &context, &index]() { this->ExecuteInternal(context, index); });
     }
 }
 } // namespace MNetCore

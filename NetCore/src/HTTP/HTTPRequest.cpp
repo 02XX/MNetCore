@@ -1,5 +1,7 @@
 #include "HTTP/HTTPRequest.hpp"
 #include <cstring>
+namespace MNetCore
+{
 
 http_parser_settings HTTPRequest::Settings{
     // 解析请求行
@@ -82,3 +84,4 @@ HTTPRequest::HTTPRequest()
     http_parser_init(&Parser, HTTP_REQUEST);
     Parser.data = this;
 }
+} // namespace MNetCore

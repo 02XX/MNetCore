@@ -2,6 +2,8 @@
 
 #include <string>
 #include <unordered_map>
+namespace MNetCore
+{
 enum class HTTPSResponseStatus
 {
     OK = 200,
@@ -108,3 +110,4 @@ class HTTPResponse
         return response;
     }
 };
+} // namespace MNetCore

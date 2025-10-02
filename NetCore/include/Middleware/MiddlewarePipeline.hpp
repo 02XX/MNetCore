@@ -13,6 +13,6 @@ class MiddlewarePipeline
 
   private:
     std::vector<std::shared_ptr<IMiddleware>> mMiddlewares{};
-    size_t mCurrentIndex{0};
+    void ExecuteInternal(HTTPContext &context, size_t &index);
 };
 } // namespace MNetCore

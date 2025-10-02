@@ -5,9 +5,9 @@ namespace MNetCore
 void BodyParserMiddleware::Invoke(HTTPContext &context, Next next)
 {
     // 解析请求体
-    if (context.request.GetHeaders().contains("content-type"))
+    if (context.Request.GetHeaders().contains("content-type"))
     {
-        const std::string &contentType = context.request.GetHeaders().at("content-type");
+        const std::string &contentType = context.Request.GetHeaders().at("content-type");
         if (contentType == "application/json")
         {
         }
@@ -16,6 +16,6 @@ void BodyParserMiddleware::Invoke(HTTPContext &context, Next next)
         }
     }
     next();
-    context.response.SetBody("Hello from BodyParserMiddleware");
+    context.Response.SetBody("Hello from BodyParserMiddleware");
 }
 } // namespace MNetCore

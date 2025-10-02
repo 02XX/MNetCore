@@ -2,6 +2,8 @@
 #include <http_parser.h>
 #include <string>
 #include <unordered_map>
+namespace MNetCore
+{
 enum class Method
 {
     GET,
@@ -42,6 +44,9 @@ class HTTPRequest
     // 请求体
     std::string Body;
 
+    // 请求参数
+    std::unordered_map<std::string, std::string> Params;
+
   public:
     HTTPRequest();
     void Reset()
@@ -55,7 +60,6 @@ class HTTPRequest
         Body.clear();
         CurrentHeaderField.clear();
         CurrentHeaderValue.clear();
-        http_parser_init(&Parser, HTTP_REQUEST);
         Parser.data = this;
     }
     size_t Parse(const char *data, size_t len)
@@ -112,4 +116,17 @@ class HTTPRequest
     {
         return State;
     }
+    void SetParam(const std::string &key, const std::string &value)
+    {
+        Params[key] = value;
+    }
+    std::string GetParam(const std::string &key) const
+    {
+        if (Params.contains(key))
+        {
+            return Params.at(key);
+        }
+        return "";
+    }
 };
+} // namespace MNetCore

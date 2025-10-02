@@ -22,7 +22,7 @@ void GenericWebHostService::Start()
         server.setConnectionCallback([this](const muduo::net::TcpConnectionPtr &conn) { this->OnConnection(conn); });
         server.setMessageCallback([this](const muduo::net::TcpConnectionPtr &conn, muduo::net::Buffer *buf,
                                          muduo::Timestamp time) { this->OnMessage(conn, buf, time); });
-        server.setThreadNum(4);
+        // server.setThreadNum(4);
         server.start();
         loop.loop();
         mLogger->LogInformation("Event loop exited.");
@@ -53,26 +53,26 @@ void GenericWebHostService::OnMessage(const muduo::net::TcpConnectionPtr &conn, 
                                       muduo::Timestamp time)
 {
     // 处理消息
-    auto request = mConnectionContexts[conn.get()];
+    auto &rquest = mConnectionContexts[conn.get()];
     auto data = buf->peek();
     auto len = buf->readableBytes();
-    auto nParsed = request.Parse(data, len); // nParsed为已解析的字节数
+    auto nParsed = rquest.Parse(data, len); // nParsed为已解析的字节数
     buf->retrieve(nParsed);
     if (nParsed != len)
     {
         mLogger->LogError(std::format("Failed to parse HTTP request from {}, parsed {} bytes, total {} bytes",
                                       conn->peerAddress().toIpPort(), nParsed, len));
     }
-    if (request.GetState() == ParseState::Complete)
+    if (rquest.GetState() == ParseState::Complete)
     {
         mLogger->LogInformation(std::format("Received complete HTTP request from {}", conn->peerAddress().toIpPort()));
         // 处理请求
         HTTPContext context;
-        context.response.SetVersion(context.request.GetHttpMajor(), context.request.GetHttpMinor());
+        context.Request = rquest;
+        context.Response.SetVersion(rquest.GetHttpMajor(), rquest.GetHttpMinor());
         mPipeline->Execute(context);
         // 发送响应
-        conn->send(context.response.ToString());
-        context.request.Reset();
+        conn->send(context.Response.ToString());
     }
 }
 } // namespace MNetCore

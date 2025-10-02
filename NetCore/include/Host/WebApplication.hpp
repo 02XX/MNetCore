@@ -27,6 +27,11 @@ class WebApplication final : public virtual IHost
     {
         mHost->Stop();
     }
+    void Run()
+    {
+        Start();
+        Stop();
+    }
     std::shared_ptr<IServiceProvider> GetServiceProvider() const override
     {
         return mHost->GetServiceProvider();
