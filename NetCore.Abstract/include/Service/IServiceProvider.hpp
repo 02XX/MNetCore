@@ -1,14 +1,17 @@
 #pragma once
+#include "Host/IHostedService.hpp"
 #include "Service/IServiceCollection.hpp"
 #include <memory>
+#include <vector>
 
 namespace MNetCore::Abstract
 {
 class IServiceProvider
 {
   protected:
-    std::shared_ptr<Hypodermic::Container> mContainer;
-    std::shared_ptr<IServiceCollection> mServiceCollection;
+    std::shared_ptr<Hypodermic::Container> mContainer{};
+    std::shared_ptr<IServiceCollection> mServiceCollection{};
+    std::vector<std::shared_ptr<IHostedService>> mHostedServices{};
     bool mIsRoot{true};
     IServiceProvider() = default;
 
@@ -24,5 +27,6 @@ class IServiceProvider
         return mContainer->resolve<TInterface>();
     }
     virtual std::shared_ptr<IServiceProvider> CreateScope() = 0;
+    virtual std::vector<std::shared_ptr<IHostedService>> GetHostedServices() = 0;
 };
 } // namespace MNetCore::Abstract

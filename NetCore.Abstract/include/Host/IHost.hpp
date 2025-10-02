@@ -1,6 +1,7 @@
 #pragma once
+#include "Service/IServiceProvider.hpp"
 #include <memory>
-class IServiceProvider;
+
 namespace MNetCore::Abstract
 {
 class IHost

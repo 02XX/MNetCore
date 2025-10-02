@@ -1,4 +1,5 @@
 #pragma once
+#include "Host/HostApplicationBuilder.hpp"
 #include "Host/IHost.hpp"
 #include "Host/IHostApplicationLifetime.hpp"
 #include "Host/IHostLifetime.hpp"
@@ -7,6 +8,8 @@
 #include "Service/ILogger.hpp"
 #include <memory>
 #include <vector>
+
+
 using namespace MNetCore::Abstract;
 namespace MNetCore
 {
@@ -43,5 +46,6 @@ class Host : public virtual IHost
     {
         return mServiceProvider;
     }
+    static std::shared_ptr<HostApplicationBuilder> CreateApplicationBuilder();
 };
 } // namespace MNetCore

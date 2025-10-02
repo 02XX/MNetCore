@@ -13,5 +13,7 @@ class ServiceProvider final : public IServiceProvider
     }
     ~ServiceProvider() override = default;
     std::shared_ptr<IServiceProvider> CreateScope() override;
+
+    std::vector<std::shared_ptr<IHostedService>> GetHostedServices() override;
 };
 } // namespace MNetCore

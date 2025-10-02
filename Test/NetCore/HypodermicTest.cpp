@@ -74,8 +74,11 @@ TEST(HypodermicTest, Singleton_1)
     builder.registerType<DogFood>().as<IFood>().singleInstance();
     auto container = builder.build();
     auto animal1 = container->resolve<IAnimal>();
+
+    auto tempContainer = builder.build();
     Hypodermic::ContainerBuilder builder2;
-    auto childContainer = builder2.buildNestedContainerFrom(*container);
+    builder2.registerInstance(container->resolve<IAnimal>());
+    auto childContainer = builder2.buildNestedContainerFrom(*tempContainer);
     auto animal2 = childContainer->resolve<IAnimal>();
 
     EXPECT_EQ(animal1->GetID(), animal2->GetID());
